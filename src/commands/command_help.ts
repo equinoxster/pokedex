@@ -1,9 +1,10 @@
-import type { CLICommand } from "../command.js";
+import type { State } from "../state.js";
 
-export function commandHelp(commands: Record<string, CLICommand>): void {
+export function commandHelp(state: State, _args: string[]): void {
   console.log("Welcome to the Pokedex!");
   console.log("Usage:\n");
 
+  const { commands } = state;
   // Maintain insertion order from getCommands()
   for (const cmd of Object.values(commands)) {
     if (cmd.name === "help") {

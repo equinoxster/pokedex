@@ -1,16 +1,12 @@
-import { createInterface } from "node:readline";
-import { getCommands } from "./command.js";
+import type { State } from "./state.js";
 
 export function cleanInput(input: string): string[] {
   const parts = input.trim().split(" ");
   return parts.filter((word) => word.trim() !== "");
 }
 
-export function startREPL(): void {
-  const rl = createInterface({
-    input: process.stdin,
-    output: process.stdout,
-  });
+export function startREPL(state: State): void {
+  const { rl, commands } = state;
 
   rl.setPrompt("pokedex> ");
   rl.prompt();
@@ -22,7 +18,6 @@ export function startREPL(): void {
       return;
     }
     const commandName = words[0].toLowerCase();
-    const commands = getCommands();
     const cmd = commands[commandName];
 
     if (!cmd) {
@@ -32,7 +27,8 @@ export function startREPL(): void {
     }
 
     try {
-      cmd.callback(commands);
+      const args = words.slice(1);
+      cmd.callback(state, args);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       console.error(`Error: ${message}`);
