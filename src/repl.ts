@@ -11,7 +11,7 @@ export function startREPL(state: State): void {
   rl.setPrompt("pokedex> ");
   rl.prompt();
 
-  rl.on("line", (line: string) => {
+  rl.on("line", async (line: string) => {
     const words = cleanInput(line);
     if (words.length === 0) {
       rl.prompt();
@@ -28,7 +28,7 @@ export function startREPL(state: State): void {
 
     try {
       const args = words.slice(1);
-      cmd.callback(state, args);
+      await cmd.callback(state, args);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       console.error(`Error: ${message}`);
