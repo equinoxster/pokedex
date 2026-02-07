@@ -1,6 +1,6 @@
 import type { State } from "../state.js";
 
-export async function commandMap(state: State, _args: string[]): Promise<void> {
+export async function commandMap(state: State, ..._args: string[]): Promise<void> {
   const { pokeAPI } = state;
   const pageURL = state.nextLocationsURL ?? undefined;
 

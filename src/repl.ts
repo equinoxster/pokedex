@@ -28,7 +28,7 @@ export function startREPL(state: State): void {
 
     try {
       const args = words.slice(1);
-      await cmd.callback(state, args);
+      await cmd.callback(state, ...args);
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
       console.error(`Error: ${message}`);

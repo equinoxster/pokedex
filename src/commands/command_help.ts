@@ -1,6 +1,6 @@
 import type { State } from "../state.js";
 
-export async function commandHelp(state: State, _args: string[]): Promise<void> {
+export async function commandHelp(state: State, ..._args: string[]): Promise<void> {
   console.log("Welcome to the Pokedex!");
   console.log("Usage:\n");
 
